@@ -472,15 +472,6 @@ ol {
   border: 1px solid rgba(255,255,255,0.5);
   border-radius: 50%;
 }
-.portrait-index {
-  position: absolute;
-  top: 15px;
-  left: 16px;
-  color: white;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.09em;
-}
 .portrait-axis {
   position: absolute;
   opacity: 0.55;
@@ -789,6 +780,7 @@ a.plink:focus-visible {
   .plink,
   .project-anchor,
   .project-note-link,
+  .contrib-link,
   .site-footer a {
     display: inline-flex;
     align-items: center;
@@ -1522,6 +1514,10 @@ a.plink:focus-visible {
     transform: none;
   }
 }
+
+/* Wrap between facts, never inside one. */
+.hero-education span,
+.contact-context span { white-space: nowrap; }
 
 /* Recruiter paths and progressively disclosed project context. Native details also work without JS. */
 .hero-education { margin-top: 20px; color: var(--muted); font-family: var(--mono); font-size: 12px; line-height: 1.8; max-width: 56ch; }
