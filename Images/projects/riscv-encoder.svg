@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-labelledby="title desc">
+  <title id="title">RISC-V instruction encoder</title>
+  <desc id="desc">An overview of the path from parsed operands through validated bit fields to a 32-bit word.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#8b9cf4" stroke-opacity=".12"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="m1 1 7 4-7 4" fill="none" stroke="#a9b7ff" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="800" height="450" fill="#151827"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <path d="M48 56h34" stroke="#a9b7ff" stroke-width="4"/>
+  <text x="48" y="106" fill="#a9b7ff" font-family="monospace" font-size="18" letter-spacing="2">COMPUTER ARCHITECTURE / C11</text>
+  <text x="45" y="195" fill="#f4f1ea" font-family="Arial, sans-serif" font-size="64" font-weight="700" letter-spacing="-2">RISC-V encoder</text>
+  <g fill="#242c49" stroke="#6474ac">
+    <rect x="48" y="247" width="205" height="72" rx="5"/>
+    <rect x="298" y="247" width="205" height="72" rx="5"/>
+    <rect x="548" y="247" width="205" height="72" rx="5"/>
+  </g>
+  <g fill="#e2e7ff" font-family="monospace" font-size="23" text-anchor="middle">
+    <text x="150.5" y="291">Operands</text>
+    <text x="400.5" y="291">Bit fields</text>
+    <text x="650.5" y="291">32-bit word</text>
+  </g>
+  <g stroke="#a9b7ff" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M262 283h27"/><path d="M512 283h27"/>
+  </g>
+  <text x="48" y="390" fill="#b9c3dd" font-family="monospace" font-size="20">RV64I / 52 mnemonics / LLVM cross-check</text>
+</svg>

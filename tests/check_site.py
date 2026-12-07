@@ -53,9 +53,13 @@ for text, background in [("101114", "f0eee6"), ("f3f0e8", "131416"), ("a9b7ff", 
     light, dark = sorted([luminance(text), luminance(background)], reverse=True)
     assert (light + .05) / (dark + .05) >= 4.5, "Insufficient updated hover contrast"
 for data in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S): json.loads(data)
-assert p.details == 7, "Expected one architecture disclosure per project"
+assert p.details == 8, "Expected one architecture disclosure per project"
 assert "May 2027" in html and "May 2028" in html
 assert "Summer 2027 internships" in html
+assert {"riscv-encoder", "unitedexams", "realfiction-case-study", "realforge"} <= set(p.ids)
+latest = "https://github.com/nicholaslasagna/RealForge-releases/releases/latest"
+assert sum(link["href"] == latest for link in p.links) == 2
+assert any(link["href"] == "Images/projects/united-exams.webp" for link in p.links)
 for stale in ["full-time SWE roles", "alongside full-time work", "I wrote the whole pipeline", "· LSP", "Memory-safe Rust tooling"]:
     assert stale not in html, f"Stale claim: {stale}"
 assert (ROOT / "CNAME").read_text().strip() == "nicholaslasagna.com"
