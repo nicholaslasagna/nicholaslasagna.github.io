@@ -1449,6 +1449,7 @@ a.plink:focus-visible {
 
 @media print {
   .site-header,
+  .skip-link,
   .scroll-line,
   .nav-toggle,
   .theme-toggle,
@@ -1465,8 +1466,7 @@ a.plink:focus-visible {
 
   /* On paper a link shows no destination, so print the URL beside it. */
   .project-links a[href^="http"]::after,
-  .contact a[href^="http"]::after,
-  .contact a[href^="mailto"]::after {
+  .contact a[href^="http"]::after {
     content: " " attr(href);
     font-weight: 400;
     font-size: 9px;
@@ -1562,7 +1562,17 @@ a.plink:focus-visible {
   .project-info h3 { font-size: 25px; }
 }
 @media print {
+  /* Print every disclosure open: a saved PDF should carry the engineering detail too. */
+  details::details-content { content-visibility: visible; }
+  /* The work band is dark on screen; on white paper its light text tokens would all but vanish. */
+  .work { --work-text: #111; --work-muted: #444; --work-line: rgba(0, 0, 0, 0.18); }
+  .project-case .overline, .contact-inner .overline { color: #333; }
+  /* White text on the card's gradient; keep the gradient even when "Background graphics" is off. */
+  .education-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .work-paths { display: none; }
   .hero-education, .contact-context, .project-detail, .project-detail dt, .project-detail summary { color: #333; }
-  .project-row { padding-block: 18px; }
+  /* Letter paper prints just wider than the 720px breakpoint; use that layout so printed URLs can't squeeze the text. */
+  .project-row { padding-block: 18px; grid-template-columns: 100px minmax(0, 1fr); column-gap: 16px; }
+  .project-links { grid-column: 2; padding-top: 0; }
+  .project-detail { grid-column: 1 / -1; }
 }
