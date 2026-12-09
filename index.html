@@ -288,26 +288,6 @@
               </dl>
             </details>
           </li>
-          <li class="project-row reveal" id="hearthaven">
-            <div class="project-thumb">
-              <img src="Images/projects/thumb/hearthaven.webp" alt="HeartHaven browser game showing a decorated shared room and companion needs" width="320" height="180" loading="lazy" decoding="async">
-            </div>
-            <div class="project-info">
-              <p class="project-meta"><span class="project-status project-status-live">Live</span> <span>Social multiplayer</span></p>
-              <h3>HeartHaven<a class="project-anchor" href="#hearthaven" aria-label="Link to HeartHaven"><span aria-hidden="true">#</span></a></h3>
-              <p class="project-summary">A shared browser world with persistent rooms, real-time presence, and version checks on room saves.</p>
-              <p class="project-tech">Next.js · TypeScript · Supabase · PostgreSQL</p>
-            </div>
-            <div class="project-links"><a class="plink plink-live" href="https://realfiction.store" aria-label="HeartHaven: view website (opens in a new tab)" target="_blank" rel="noreferrer">Live<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a><a class="plink plink-src" href="https://github.com/nicholaslasagna/HeartHaven" aria-label="HeartHaven: view source on GitHub (opens in a new tab)" target="_blank" rel="noreferrer">Source<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
-            <details class="project-detail">
-              <summary>How room saves work<span class="sr-only">: HeartHaven</span></summary>
-              <dl>
-                <div><dt>System</dt><dd>Supabase Realtime handles presence and position broadcasts. Host-owned database rows hold the canonical room and garden layouts.</dd></div>
-                <div><dt>Key decision</dt><dd>The editor sends its expected room version when saving and handles a conflict response if that version is stale. Row-Level Security policies define access to persistent player data.</dd></div>
-                <div><dt>Scope</dt><dd>A browser-based multiplayer project built with Next.js, TypeScript, Supabase, and PostgreSQL. Architecture and database migrations are available in the public repository.</dd></div>
-              </dl>
-            </details>
-          </li>
           <li class="project-row reveal" id="imagicast">
             <div class="project-thumb">
               <img src="Images/projects/thumb/imagicast-studios.webp" alt="Imagicast Studios website introducing its independent multiplayer game work" width="320" height="180" loading="lazy" decoding="async">
@@ -325,6 +305,46 @@
                 <div><dt>Project</dt><dd>An asymmetrical multiplayer horror game in development at Imagicast Studios.</dd></div>
                 <div><dt>Role</dt><dd>Co-founder and lead developer, working on gameplay state, input handling, and multiplayer runtime systems in Unreal Engine.</dd></div>
                 <div><dt>Scope</dt><dd>The studio site is public; the game is still in development and its source is private.</dd></div>
+              </dl>
+            </details>
+          </li>
+          <li class="project-row reveal" id="playable-bosses">
+            <div class="project-thumb">
+              <img src="Images/projects/thumb/competitive-playable-bosses.webp" alt="Competitive Playable Bosses artwork featuring multiple playable boss characters" width="320" height="180" loading="lazy" decoding="async">
+            </div>
+            <div class="project-info">
+              <p class="project-meta"><span class="project-status project-status-wip">Public mod</span> <span>Collaborative mod</span></p>
+              <h3>Competitive Playable Bosses<a class="project-anchor" href="#playable-bosses" aria-label="Link to Competitive Playable Bosses"><span aria-hidden="true">#</span></a></h3>
+              <p class="project-summary">A collaborative Super Smash Bros. Ultimate mod that makes boss characters playable, using Rust runtime hooks and custom gameplay state.</p>
+              <p class="project-tech">Rust · Runtime hooks · Gameplay state</p>
+            </div>
+            <div class="project-links"><a class="plink plink-src" href="https://github.com/NemesisSSBU/Playable_Bosses" aria-label="Competitive Playable Bosses: view source on GitHub (opens in a new tab)" target="_blank" rel="noreferrer">Source<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a><span class="plink plink-handle">under @NemesisSSBU</span></div>
+            <details class="project-detail">
+              <summary>Runtime integration & collaboration<span class="sr-only">: Competitive Playable Bosses</span></summary>
+              <dl>
+                <div><dt>System</dt><dd>Rust hooks connect custom boss behavior to the game runtime, including input handling and character state.</dd></div>
+                <div><dt>Engineering focus</dt><dd>Low-level hooks, input handling, and shared gameplay state at the game-runtime boundary, where behavior needs careful debugging.</dd></div>
+                <div><dt>Scope</dt><dd>A non-commercial collaboration published under @NemesisSSBU. Contributor credits and build history are in the repository.</dd></div>
+              </dl>
+            </details>
+          </li>
+          <li class="project-row reveal" id="hearthaven">
+            <div class="project-thumb">
+              <img src="Images/projects/thumb/hearthaven.webp" alt="HeartHaven browser game showing a decorated shared room and companion needs" width="320" height="180" loading="lazy" decoding="async">
+            </div>
+            <div class="project-info">
+              <p class="project-meta"><span class="project-status project-status-live">Live</span> <span>Social multiplayer</span></p>
+              <h3>HeartHaven<a class="project-anchor" href="#hearthaven" aria-label="Link to HeartHaven"><span aria-hidden="true">#</span></a></h3>
+              <p class="project-summary">A shared browser world with persistent rooms, real-time presence, and version checks on room saves.</p>
+              <p class="project-tech">Next.js · TypeScript · Supabase · PostgreSQL</p>
+            </div>
+            <div class="project-links"><a class="plink plink-live" href="https://realfiction.store" aria-label="HeartHaven: view website (opens in a new tab)" target="_blank" rel="noreferrer">Live<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a><a class="plink plink-src" href="https://github.com/nicholaslasagna/HeartHaven" aria-label="HeartHaven: view source on GitHub (opens in a new tab)" target="_blank" rel="noreferrer">Source<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+            <details class="project-detail">
+              <summary>How room saves work<span class="sr-only">: HeartHaven</span></summary>
+              <dl>
+                <div><dt>System</dt><dd>Supabase Realtime handles presence and position broadcasts. Host-owned database rows hold the canonical room and garden layouts.</dd></div>
+                <div><dt>Key decision</dt><dd>The editor sends its expected room version when saving and handles a conflict response if that version is stale. Row-Level Security policies define access to persistent player data.</dd></div>
+                <div><dt>Scope</dt><dd>A browser-based multiplayer project built with Next.js, TypeScript, Supabase, and PostgreSQL. Architecture and database migrations are available in the public repository.</dd></div>
               </dl>
             </details>
           </li>
@@ -346,26 +366,6 @@
                 <div><dt>One scored answer per question</dt><dd>A retry could turn an eight-question session into nine recorded answers. The fix keeps the first scored answer and lets students retry for practice without changing their score.</dd></div>
                 <div><dt>Stack</dt><dd>Next.js with PostgreSQL and Row-Level Security for authenticated, per-user study data.</dd></div>
                 <div><dt>Scope</dt><dd>Source is publicly viewable for portfolio review under the repository’s stated terms. Source-available does not mean open source.</dd></div>
-              </dl>
-            </details>
-          </li>
-          <li class="project-row reveal" id="playable-bosses">
-            <div class="project-thumb">
-              <img src="Images/projects/thumb/competitive-playable-bosses.webp" alt="Competitive Playable Bosses artwork featuring multiple playable boss characters" width="320" height="180" loading="lazy" decoding="async">
-            </div>
-            <div class="project-info">
-              <p class="project-meta"><span class="project-status project-status-wip">Public mod</span> <span>Collaborative mod</span></p>
-              <h3>Competitive Playable Bosses<a class="project-anchor" href="#playable-bosses" aria-label="Link to Competitive Playable Bosses"><span aria-hidden="true">#</span></a></h3>
-              <p class="project-summary">A collaborative Super Smash Bros. Ultimate mod that makes boss characters playable, using Rust runtime hooks and custom gameplay state.</p>
-              <p class="project-tech">Rust · Runtime hooks · Gameplay state</p>
-            </div>
-            <div class="project-links"><a class="plink plink-src" href="https://github.com/NemesisSSBU/Playable_Bosses" aria-label="Competitive Playable Bosses: view source on GitHub (opens in a new tab)" target="_blank" rel="noreferrer">Source<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a><span class="plink plink-handle">under @NemesisSSBU</span></div>
-            <details class="project-detail">
-              <summary>Runtime integration & collaboration<span class="sr-only">: Competitive Playable Bosses</span></summary>
-              <dl>
-                <div><dt>System</dt><dd>Rust hooks connect custom boss behavior to the game runtime, including input handling and character state.</dd></div>
-                <div><dt>Engineering focus</dt><dd>Low-level hooks, input handling, and shared gameplay state at the game-runtime boundary, where behavior needs careful debugging.</dd></div>
-                <div><dt>Scope</dt><dd>A non-commercial collaboration published under @NemesisSSBU. Contributor credits and build history are in the repository.</dd></div>
               </dl>
             </details>
           </li>
