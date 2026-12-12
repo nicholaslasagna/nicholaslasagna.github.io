@@ -277,13 +277,13 @@
               <dl>
                 <div><dt>What I found</dt><dd>I traced repeated database reads to a RealCore polling loop that checked every few seconds, whether or not the underlying data had changed.</dd></div>
                 <div><dt>What I changed</dt><dd>I changed that sync path to update when the data changes, so it no longer reads the database on a timer.</dd></div>
-                <div><dt>Separate checkout check</dt><dd>I verified the gift-card flow from web checkout through email delivery to redemption while signed in.</dd></div>
               </dl>
             </article>
             <details class="project-detail">
               <summary>Day-to-day operations<span class="sr-only">: RealFiction</span></summary>
               <dl>
                 <div><dt>Live operations</dt><dd>I’ve operated RealFiction since 2023. My responsibilities include monitoring and managing Ubuntu services over SSH with systemd, configuring Java processes, and debugging across the network.</dd></div>
+                <div><dt>Checkout verification</dt><dd>I verified the gift-card flow from web checkout through email delivery to redemption while signed in.</dd></div>
                 <div><dt>Public source</dt><dd>The repo link is for the web integration. The sync case study describes my own operations work. Production configuration is private.</dd></div>
               </dl>
             </details>
@@ -414,9 +414,8 @@
               <p class="experience-org">Imagicast Studios · Berkeley, CA</p>
             </div>
             <ul role="list">
-              <li>Lead core systems development for an asymmetrical multiplayer game in Unreal Engine.</li>
-              <li>Build engine-level gameplay state, input handling, and runtime multiplayer logic in Unreal Engine 4/5.</li>
-              <li>Coordinate a distributed development workflow while balancing maintainability with feature delivery.</li>
+              <li>Lead core systems for an asymmetrical multiplayer game in Unreal Engine 4/5: gameplay state, input handling, and runtime multiplayer logic.</li>
+              <li>Coordinate the studio’s distributed development workflow.</li>
             </ul>
           </article>
 
@@ -452,7 +451,7 @@
             I like understanding where state lives, what happens when a dependency disappears, how a change gets rolled back, and whether the next engineer can tell what the system is doing.
           </p>
           <p>
-            I’m seeking Summer 2027 internships in software engineering and AI, with a particular interest in developer tools, backend systems, and infrastructure. I expect to complete my B.S. in May 2027 and my accelerated M.S. in May 2028, continuing the master’s online. I’m based in Berkeley and especially interested in San Francisco Bay Area or remote teams.
+            I’m seeking Summer 2027 internships in software engineering and AI, especially in developer tools, backend systems, and infrastructure.
           </p>
         </div>
         <aside class="working-notes reveal" aria-label="How Nicholas works">
