@@ -174,17 +174,38 @@
     let data;
     try {
       const res = await fetch('https://github-contributions-api.jogruber.de/v4/nicholaslasagna?y=last', { mode: 'cors', signal: AbortSignal.timeout(5000) });
-      if (!res.ok) return;
-      data = await res.json();
+      if (!res.ok || !res.body) return;
+
+      // A year's activity is normally tens of KiB. Bound decoded bytes before
+      // parsing and limit the number of cells, even for compressed responses.
+      const reader = res.body.getReader();
+      const bytes = new Uint8Array(128 * 1024);
+      let size = 0;
+      try {
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          if (size + value.byteLength > bytes.length) {
+            await reader.cancel();
+            return;
+          }
+          bytes.set(value, size);
+          size += value.byteLength;
+        }
+      } finally {
+        reader.releaseLock();
+      }
+      data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes.subarray(0, size)));
+      if (!Array.isArray(data?.contributions) || data.contributions.length > 53 * 7) return;
     } catch (_) {
       return; // Leave the section hidden rather than showing an empty grid.
     }
 
-    const days = Array.isArray(data?.contributions) ? data.contributions.filter((day) =>
+    const days = data.contributions.filter((day) =>
       /^\d{4}-\d{2}-\d{2}$/.test(day?.date) &&
       Number.isFinite(new Date(day.date + 'T00:00:00Z').getTime()) &&
       Number.isFinite(Number(day.count)) && Number(day.count) >= 0
-    ) : [];
+    );
     const count = Number(data?.total?.lastYear);
     if (!days.length || !Number.isFinite(count)) return;
 
