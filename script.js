@@ -46,10 +46,13 @@
       if (event.target.closest('a')) setOpen(false);
     });
 
-    document.addEventListener('click', (event) => {
+    const closeIfOutside = (event) => {
       if (toggle.getAttribute('aria-expanded') !== 'true') return;
       if (!nav.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
-    });
+    };
+
+    document.addEventListener('click', closeIfOutside);
+    document.addEventListener('focusin', closeIfOutside);
 
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
