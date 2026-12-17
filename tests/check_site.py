@@ -2,6 +2,8 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse, unquote
+import base64
+import hashlib
 import json
 import re
 import xml.etree.ElementTree as ET
@@ -20,6 +22,12 @@ class SiteParser(HTMLParser):
         if tag == "details": self.details += 1
 
 html = (ROOT / "index.html").read_text()
+policy = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', html)
+bootstrap = re.search(r'<script>(.*?)</script>', html, re.S)
+assert policy and bootstrap and policy.start() < bootstrap.start(), "CSP must precede the theme bootstrap"
+digest = base64.b64encode(hashlib.sha256(bootstrap.group(1).encode()).digest()).decode()
+assert f"'sha256-{digest}'" in policy.group(1), "Update the CSP hash when the theme bootstrap changes"
+assert "'unsafe-inline'" not in policy.group(1) and "'unsafe-eval'" not in policy.group(1)
 p = SiteParser(); p.feed(html)
 assert len(p.ids) == len(set(p.ids)), "Duplicate ID"
 for link in p.links:
