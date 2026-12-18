@@ -167,6 +167,32 @@
     update();
   }
 
+  async function readContributionResponse(response) {
+    // The chart consumes about a year of small daily entries. Bound the
+    // bytes before parsing, even when length is missing or compression is used.
+    const limit = 96 * 1024;
+    if (!response.body) return null;
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let size = 0;
+    let text = '';
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        size += value.byteLength;
+        if (size > limit) {
+          await reader.cancel();
+          return null;
+        }
+        text += decoder.decode(value, { stream: true });
+      }
+      return JSON.parse(text + decoder.decode());
+    } finally {
+      reader.releaseLock();
+    }
+  }
+
   async function initContributions() {
     const figure = $('#contrib');
     if (!figure) return;
@@ -178,16 +204,18 @@
     try {
       const res = await fetch('https://github-contributions-api.jogruber.de/v4/nicholaslasagna?y=last', { mode: 'cors', signal: AbortSignal.timeout(5000) });
       if (!res.ok) return;
-      data = await res.json();
+      data = await readContributionResponse(res);
     } catch (_) {
       return; // Leave the section hidden rather than showing an empty grid.
     }
 
-    const days = Array.isArray(data?.contributions) ? data.contributions.filter((day) =>
+    const entries = data?.contributions;
+    if (!Array.isArray(entries) || entries.length > 371) return;
+    const days = entries.filter((day) =>
       /^\d{4}-\d{2}-\d{2}$/.test(day?.date) &&
       Number.isFinite(new Date(day.date + 'T00:00:00Z').getTime()) &&
       Number.isFinite(Number(day.count)) && Number(day.count) >= 0
-    ) : [];
+    );
     const count = Number(data?.total?.lastYear);
     if (!days.length || !Number.isFinite(count)) return;
 
