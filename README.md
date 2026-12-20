@@ -30,9 +30,11 @@ when JavaScript, external fonts, or the contribution service is unavailable.
 ## Security release checks
 
 - When changing `index.html`, keep the Content Security Policy allowlist as narrow
-  as possible. If the inline structured data changes, run `python3 tests/check_site.py`
-  to verify that its policy hash still matches. Do not add `unsafe-inline` to make
-  a failing check pass.
+  as possible. The `script-src` hash covers the executable theme bootstrap, not
+  the JSON-LD metadata. If the bootstrap changes, update the hash using the exact
+  script text between the tags, including whitespace, and run
+  `python3 tests/check_site.py`. That check also parses the JSON-LD separately.
+  Do not add `unsafe-inline` to make a failing check pass.
 - When changing `script.js` or the GitHub activity provider, keep the chart optional.
   The response is capped at 96 KiB and the daily data at 371 entries. Smoke-test
   the page with the provider available and again with that request blocked in a
