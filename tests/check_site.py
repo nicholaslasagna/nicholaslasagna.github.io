@@ -48,6 +48,13 @@ for img in p.images:
 for script in p.scripts: assert (ROOT / script).is_file()
 for svg in (ROOT / "Images/projects").glob("*.svg"): ET.parse(svg)
 ET.parse(ROOT / "sitemap.xml")
+missing = (ROOT / "404.html").read_text()
+assert bootstrap.group(0) in missing and f"'sha256-{digest}'" in missing, "404.html must share the theme bootstrap and its CSP hash"
+for path in re.findall(r'(?:href|src)="(?!https?:)([^"]+)"', missing):
+    local = urlparse(path)
+    assert local.path.startswith("/"), f"404.html is served at any depth, so use a root path: {path}"
+    assert local.path == "/" or (ROOT / local.path[1:]).is_file(), f"Missing file: {path}"
+    if local.fragment: assert local.fragment in p.ids, f"Missing fragment: {path}"
 css = (ROOT / "style.css").read_text()
 assert re.search(r"\.button-primary:hover\s*\{[^}]*color: var\(--paper\)", css)
 assert re.search(r"\.nav-contact:hover\s*\{[^}]*color: var\(--paper\)", css)

@@ -191,6 +191,7 @@
               <p class="project-summary">A local-first desktop workbench for AI-assisted coding. Review proposed file changes as a diff and choose whether to apply them.</p>
               <p class="project-tech">React · TypeScript · Tauri · Rust</p>
               <div class="project-links">
+                <a class="plink" href="https://github.com/nicholaslasagna/RealForge-releases/releases/latest/download/RealForge-macOS-AppleSilicon.dmg" aria-label="Download RealForge for Mac, Apple Silicon">Download for Mac<span aria-hidden="true"> ↓</span></a>
                 <a class="plink" href="https://github.com/nicholaslasagna/RealForge-releases/releases/latest" aria-label="View the latest RealForge release on GitHub">Latest release<span aria-hidden="true"> ↗</span></a>
               </div>
               <details class="project-detail">
@@ -199,7 +200,7 @@
                   <div><dt>Coding workflow</dt><dd>Start with a local workspace, generate a proposed patch, and review the diff before applying or cancelling it. Previewing the patch does not edit the files.</dd></div>
                   <div><dt>Engineering focus</dt><dd>The React and TypeScript interface handles review; the native Tauri layer checks for approval before writing the proposed patch to the workspace.</dd></div>
                   <div><dt>Example: decide whether to apply a patch</dt><dd>Suppose you ask for duration formatter tests: 0 seconds should render as <code>0s</code>, and 90 seconds as <code>1m 30s</code>. Check both expected results in the diff. Apply the patch only if it adds the tests and leaves the formatter unchanged; cancel if it rewrites the formatter.</dd></div>
-                  <div><dt>macOS preview</dt><dd>Look for the Apple Silicon DMG under Assets on GitHub. The Workbench uses an Imagicast account, and coding runs require a configured model provider. Local inference is supported; account and connected features use network services. The Workbench source is private.</dd></div>
+                  <div><dt>macOS preview</dt><dd>The download needs an Apple Silicon Mac with macOS 12 or later, and is signed with a Developer ID and notarized by Apple. The Workbench uses an Imagicast account, and coding runs require a configured model provider. Local inference is supported; account and connected features use network services. The Workbench source is private.</dd></div>
                 </dl>
               </details>
             </div>
