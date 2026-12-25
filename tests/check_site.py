@@ -68,7 +68,7 @@ assert {"riscv-encoder", "unitedexams", "realfiction-case-study", "realforge"} <
 latest = "https://github.com/nicholaslasagna/RealForge-releases/releases/latest"
 assert sum(link["href"] == latest for link in p.links) == 2
 assert any(link["href"] == "Images/projects/united-exams.webp" for link in p.links)
-for stale in ["full-time SWE roles", "alongside full-time work", "I wrote the whole pipeline", "· LSP", "Memory-safe Rust tooling"]:
+for stale in ["3.565", "full-time SWE roles", "alongside full-time work", "I wrote the whole pipeline", "· LSP", "Memory-safe Rust tooling"]:
     assert stale not in html, f"Stale claim: {stale}"
 assert (ROOT / "CNAME").read_text().strip() == "nicholaslasagna.com"
 print(f"PASS: {len(p.links)} links, {len(p.images)} images, {p.details} disclosures, metadata and current facts")
