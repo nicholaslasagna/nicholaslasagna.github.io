@@ -92,41 +92,6 @@
     });
   }
 
-  function initScrollProgress() {
-    const bar = $('#scrollLine');
-    if (!bar) return;
-
-    let scheduled = false;
-    const update = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      bar.style.transform = `scaleX(${progress})`;
-      scheduled = false;
-    };
-
-    window.addEventListener('scroll', () => {
-      if (scheduled) return;
-      scheduled = true;
-      requestAnimationFrame(update);
-    }, { passive: true });
-    window.addEventListener('resize', update, { passive: true });
-    update();
-  }
-
-  function initLocalTime() {
-    const time = $('[data-local-time]');
-    if (!time) return;
-
-    const formatter = new Intl.DateTimeFormat('en-US', {
-      hour: 'numeric',
-      minute: '2-digit',
-      timeZone: 'America/Los_Angeles'
-    });
-    const update = () => { time.textContent = formatter.format(new Date()); };
-    update();
-    window.setInterval(update, 60_000);
-  }
-
   function initSectionSpy() {
     const links = $$('#siteNav a[href^="#"]');
     if (!links.length) return;
@@ -243,6 +208,7 @@
     grid.setAttribute('aria-label',
       `${count.toLocaleString()} contributions in the last year, across ${days.filter((d) => Number(d.count) > 0).length} active days`);
     figure.hidden = false;
+    grid.scrollLeft = grid.scrollWidth; // On narrow screens, start at the most recent weeks.
   }
 
   function initYear() {
@@ -261,7 +227,7 @@
 
   if (enhancementReady) document.documentElement.classList.add('js-ready');
 
-  [initTheme, initScrollProgress, initLocalTime, initSectionSpy, initContributions, initYear].forEach((initializer) => {
+  [initTheme, initSectionSpy, initContributions, initYear].forEach((initializer) => {
     try { initializer(); } catch (_) {}
   });
 })();

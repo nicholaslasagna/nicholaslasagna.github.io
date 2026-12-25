@@ -1,31 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-labelledby="title desc">
-  <title id="title">RISC-V instruction encoder</title>
-  <desc id="desc">An overview of the path from parsed operands through validated bit fields to a 32-bit word.</desc>
-  <defs>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" fill="none" stroke="#8b9cf4" stroke-opacity=".12"/>
-    </pattern>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="m1 1 7 4-7 4" fill="none" stroke="#a9b7ff" stroke-width="1.5"/>
-    </marker>
-  </defs>
-  <rect width="800" height="450" fill="#151827"/>
-  <rect width="800" height="450" fill="url(#grid)"/>
-  <path d="M48 56h34" stroke="#a9b7ff" stroke-width="4"/>
-  <text x="48" y="106" fill="#a9b7ff" font-family="monospace" font-size="18" letter-spacing="2">COMPUTER ARCHITECTURE / C11</text>
-  <text x="45" y="195" fill="#f4f1ea" font-family="Arial, sans-serif" font-size="64" font-weight="700" letter-spacing="-2">RISC-V encoder</text>
-  <g fill="#242c49" stroke="#6474ac">
-    <rect x="48" y="247" width="205" height="72" rx="5"/>
-    <rect x="298" y="247" width="205" height="72" rx="5"/>
-    <rect x="548" y="247" width="205" height="72" rx="5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="t">
+  <title id="t">beq x5, x6 from 0x100C to 0x1018 encoded as 0x00628663</title>
+  <rect width="640" height="360" fill="#1a1b1f"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19">
+  <text x="32" y="62" font-size="27" fill="#f3f0e8">beq x5, x6, 0x1018</text>
+  <text x="32" y="96" fill="#adaea9">at 0x100C, so the offset is 12 bytes</text>
+  <rect x="33.5" y="136" width="123" height="62" fill="#2c3a92" stroke="#8094ff"/>
+  <text x="95" y="174" text-anchor="middle" fill="#f3f0e8">0000000</text>
+  <text x="95" y="226" text-anchor="middle" fill="#a9b7ff">imm</text>
+  <rect x="159.5" y="136" width="87" height="62" fill="#24262c" stroke="#4a4c55"/>
+  <text x="203" y="174" text-anchor="middle" fill="#f3f0e8">00110</text>
+  <text x="203" y="226" text-anchor="middle" fill="#adaea9">rs2</text>
+  <rect x="249.5" y="136" width="87" height="62" fill="#24262c" stroke="#4a4c55"/>
+  <text x="293" y="174" text-anchor="middle" fill="#f3f0e8">00101</text>
+  <text x="293" y="226" text-anchor="middle" fill="#adaea9">rs1</text>
+  <rect x="339.5" y="136" width="51" height="62" fill="#24262c" stroke="#4a4c55"/>
+  <text x="365" y="174" text-anchor="middle" fill="#f3f0e8">000</text>
+  <text x="365" y="226" text-anchor="middle" fill="#adaea9">f3</text>
+  <rect x="393.5" y="136" width="87" height="62" fill="#2c3a92" stroke="#8094ff"/>
+  <text x="437" y="174" text-anchor="middle" fill="#f3f0e8">01100</text>
+  <text x="437" y="226" text-anchor="middle" fill="#a9b7ff">imm</text>
+  <rect x="483.5" y="136" width="123" height="62" fill="#24262c" stroke="#4a4c55"/>
+  <text x="545" y="174" text-anchor="middle" fill="#f3f0e8">1100011</text>
+  <text x="545" y="226" text-anchor="middle" fill="#adaea9">opcode</text>
+  <text x="32" y="304" font-size="38" fill="#f3f0e8">0x00628663</text>
   </g>
-  <g fill="#e2e7ff" font-family="monospace" font-size="23" text-anchor="middle">
-    <text x="150.5" y="291">Operands</text>
-    <text x="400.5" y="291">Bit fields</text>
-    <text x="650.5" y="291">32-bit word</text>
-  </g>
-  <g stroke="#a9b7ff" stroke-width="2" marker-end="url(#arrow)">
-    <path d="M262 283h27"/><path d="M512 283h27"/>
-  </g>
-  <text x="48" y="390" fill="#b9c3dd" font-family="monospace" font-size="20">RV64I / 52 mnemonics / LLVM cross-check</text>
 </svg>

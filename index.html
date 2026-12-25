@@ -127,7 +127,6 @@
 
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="overline reveal">AI tooling · Backend systems · Multiplayer</p>
           <h1 id="heroTitle" class="reveal">
             AI developer tools. <span>Live backend systems.</span>
           </h1>
@@ -144,18 +143,10 @@
         </div>
 
         <figure class="portrait reveal">
-          <div class="portrait-field" aria-hidden="true">
-            <span class="portrait-axis portrait-axis-x"></span>
-            <span class="portrait-axis portrait-axis-y"></span>
-          </div>
           <picture>
             <source srcset="Images/Nicholas.webp" type="image/webp">
             <img src="Images/Nicholas.png" alt="Portrait of Nicholas Lasagna in a suit and tie" width="400" height="585" loading="eager" decoding="async" fetchpriority="high">
           </picture>
-          <figcaption>
-            <span>Nicholas Lasagna</span>
-            <span>Berkeley, CA · <span data-local-time>—</span></span>
-          </figcaption>
         </figure>
       </div>
 
@@ -169,8 +160,8 @@
           <dd><strong>7 Minecraft backend servers</strong><span>RealFiction · Oracle Cloud · Ubuntu</span></dd>
         </div>
         <div>
-          <dt>May 2027</dt>
-          <dd><strong>B.S. Computer Science</strong><span>M.S. May 2028 expected</span></dd>
+          <dt>GPA 3.601</dt>
+          <dd><strong>4.0 in Fall 2026</strong><span>Dean’s Honor List, four semesters</span></dd>
         </div>
       </dl>
     </section>
@@ -178,203 +169,192 @@
     <section class="work section-shell" id="work" aria-labelledby="workTitle">
       <div class="wrap">
         <header class="section-heading reveal">
-          <div class="section-number">01</div>
-          <div>
-            <p class="overline">Selected projects</p>
-            <h2 id="workTitle">Selected work, in detail.</h2>
-          </div>
-          <p class="section-intro">
-            See what I built, the engineering decisions behind it, and how I checked that it worked.
-          </p>
+          <h2 id="workTitle">Selected work</h2>
+          <p class="section-intro">What I built, the decisions behind it, and how I checked that it worked.</p>
         </header>
 
-        <nav class="work-paths reveal" aria-label="Explore projects by focus">
-          <a href="#realforge"><span class="path-number" aria-hidden="true">01 /</span><strong>AI &amp; developer tools <span aria-hidden="true">↘</span></strong><span>RealForge · RealLang · RISC-V</span></a>
-          <a href="#realfiction"><span class="path-number" aria-hidden="true">02 /</span><strong>Systems &amp; multiplayer <span aria-hidden="true">↘</span></strong><span>RealFiction · Imagicast · Playable Bosses</span></a>
-          <a href="#hearthaven"><span class="path-number" aria-hidden="true">03 /</span><strong>Full-stack products <span aria-hidden="true">↘</span></strong><span>HeartHaven · United Exams</span></a>
-        </nav>
-
         <ol class="project-index">
-          <li class="project-row reveal" id="realforge">
-            <div class="project-thumb">
-              <img src="Images/projects/realforge-workflow.svg" alt="Diagram of the RealForge workflow: project context, proposed changes, and human review" width="320" height="180" loading="lazy" decoding="async">
-            </div>
-            <div class="project-info">
+          <li class="project project-feature reveal" id="realforge">
+            <figure class="project-shot">
+              <img src="Images/projects/realforge-review.webp" alt="RealForge’s patch review: a proposed test file shown as a diff, with the note “Nothing is written until you apply” and Reject and Apply buttons" width="1400" height="915" loading="lazy" decoding="async">
+              <figcaption>RealForge’s patch review, shown with a sample change.</figcaption>
+            </figure>
+            <div class="project-body">
               <p class="project-meta"><span class="project-status project-status-wip">Downloadable preview</span> <span>macOS · Apple Silicon</span></p>
               <h3>RealForge Workbench<a class="project-anchor" href="#realforge" aria-label="Link to RealForge Workbench"><span aria-hidden="true">#</span></a></h3>
               <p class="project-summary">A local-first desktop workbench for AI-assisted coding. Review proposed file changes as a diff and choose whether to apply them.</p>
               <p class="project-tech">React · TypeScript · Tauri · Rust</p>
+              <div class="project-links">
+                <a class="plink" href="https://github.com/nicholaslasagna/RealForge-releases/releases/latest" aria-label="View the latest RealForge release on GitHub">Latest release<span aria-hidden="true"> ↗</span></a>
+              </div>
+              <details class="project-detail">
+                <summary>How patch review works<span class="sr-only">: RealForge Workbench</span></summary>
+                <dl>
+                  <div><dt>Coding workflow</dt><dd>Start with a local workspace, generate a proposed patch, and review the diff before applying or cancelling it. Previewing the patch does not edit the files.</dd></div>
+                  <div><dt>Engineering focus</dt><dd>The React and TypeScript interface handles review; the native Tauri layer checks for approval before writing the proposed patch to the workspace.</dd></div>
+                  <div><dt>Example: decide whether to apply a patch</dt><dd>Suppose you ask for duration formatter tests: 0 seconds should render as <code>0s</code>, and 90 seconds as <code>1m 30s</code>. Check both expected results in the diff. Apply the patch only if it adds the tests and leaves the formatter unchanged; cancel if it rewrites the formatter.</dd></div>
+                  <div><dt>macOS preview</dt><dd>Look for the Apple Silicon DMG under Assets on GitHub. The Workbench uses an Imagicast account, and coding runs require a configured model provider. Local inference is supported; account and connected features use network services. The Workbench source is private.</dd></div>
+                </dl>
+              </details>
             </div>
-            <div class="project-links">
-              <a class="plink" href="https://github.com/nicholaslasagna/RealForge-releases/releases/latest" aria-label="View the latest RealForge release on GitHub">Latest release<span aria-hidden="true"> ↗</span></a>
-            </div>
-            <details class="project-detail">
-              <summary>How patch review works<span class="sr-only">: RealForge Workbench</span></summary>
-              <dl>
-                <div><dt>Coding workflow</dt><dd>Start with a local workspace, generate a proposed patch, and review the diff before applying or cancelling it. Previewing the patch does not edit the files.</dd></div>
-                <div><dt>Engineering focus</dt><dd>The React and TypeScript interface handles review; the native Tauri layer checks for approval before writing the proposed patch to the workspace.</dd></div>
-                <div><dt>Example: decide whether to apply a patch</dt><dd>Suppose you ask for duration formatter tests: 0 seconds should render as <code>0s</code>, and 90 seconds as <code>1m 30s</code>. Check both expected results in the diff. Apply the patch only if it adds the tests and leaves the formatter unchanged; cancel if it rewrites the formatter.</dd></div>
-                <div><dt>macOS preview</dt><dd>Look for the Apple Silicon DMG under Assets on GitHub. The Workbench uses an Imagicast account, and coding runs require a configured model provider. Local inference is supported; account and connected features use network services. The Workbench source is private.</dd></div>
-              </dl>
-            </details>
           </li>
-          <li class="project-row reveal" id="reallang">
-            <div class="project-thumb">
-              <img src="Images/projects/reallang-pipeline.svg" alt="Diagram of the RealLang compiler pipeline: lex, parse, type check, and emit C" width="320" height="180" loading="lazy" decoding="async">
-            </div>
-            <div class="project-info">
-              <p class="project-meta"><span class="project-status project-status-wip">Prototype</span> <span>Compiler tooling · AI-assisted</span></p>
-              <h3>RealLang<a class="project-anchor" href="#reallang" aria-label="Link to RealLang"><span aria-hidden="true">#</span></a></h3>
-              <p class="project-summary">An experimental language with a Python compiler, structured diagnostics, and a C backend, exploring how language design can support AI-generated code.</p>
-              <p class="project-tech">Python · Type checking · C codegen · Diagnostics</p>
-            </div>
-            <div class="project-links"><a class="plink plink-src" href="https://github.com/nicholaslasagna/RealLang" aria-label="RealLang: view source on GitHub (opens in a new tab)" target="_blank" rel="noreferrer">Source<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
-            <details class="project-detail">
-              <summary>Compiler design & research scope<span class="sr-only">: RealLang</span></summary>
-              <dl>
-                <div><dt>Implementation</dt><dd>A lexer, parser, type checker, and C emitter form the current compiler pipeline. Structured diagnostics are designed to support programmatic repair.</dd></div>
-                <div><dt>Defined integer overflow</dt><dd>RealLang specifies wrapping arithmetic for signed 32-bit integers. The C backend uses unsigned arithmetic helpers so that behavior does not depend on C’s undefined signed overflow.</dd></div>
-                <div><dt>Research question</dt><dd>Can explicit language semantics and machine-readable errors improve AI code generation and repair? A study harness exists; improved LLM reliability is a research goal, not a reported result.</dd></div>
-                <div><dt>Development</dt><dd>An Imagicast Studios project developed with AI assistance. Public source and status notes document the implemented language subset.</dd></div>
-              </dl>
-            </details>
-          </li>
-          <li class="project-row reveal" id="riscv-encoder">
-            <div class="project-thumb">
-              <img src="Images/projects/riscv-encoder.svg" alt="RISC-V encoder diagram showing operands converted into a 32-bit instruction word" width="320" height="180" loading="lazy" decoding="async">
-            </div>
-            <div class="project-info">
-              <p class="project-meta"><span class="project-status project-status-wip">Graduate coursework</span> <span>Texas Tech · Fall 2026</span></p>
-              <h3>RISC-V Instruction Encoder<a class="project-anchor" href="#riscv-encoder" aria-label="Link to RISC-V Instruction Encoder"><span aria-hidden="true">#</span></a></h3>
-              <p class="project-summary">I implemented the RV64I instruction encoder for a team assembler/disassembler. The encoder covers 52 mnemonics, with 666 checks and a cross-check against LLVM.</p>
-              <p class="project-tech">C11 · RV64I · LLVM verification</p>
-            </div>
-            <details class="project-detail">
-              <summary>Encoding and verification<span class="sr-only">: RISC-V Instruction Encoder</span></summary>
-              <dl>
-                <div><dt>My contribution</dt><dd>I owned the encoder and proposed a typed interface between the parser and encoder. I packed register and immediate fields, validated operands, and resolved PC-relative branch offsets. The parser and disassembler were separate team contributions.</dd></div>
-                <div><dt>How I checked it</dt><dd>I tested instruction formats and boundary cases and compared expected instruction words with LLVM’s assembler. For example, a branch from <code>0x100C</code> to <code>0x1018</code> must encode a displacement of 12 bytes.</dd></div>
-              </dl>
-            </details>
-          </li>
-          <li class="project-row reveal" id="realfiction">
-            <div class="project-thumb">
-              <img src="Images/projects/thumb/realfiction.webp" alt="RealFiction website showing its Minecraft world, server address, and player status" width="320" height="180" loading="lazy" decoding="async">
-            </div>
-            <div class="project-info">
+          <li class="project project-feature reveal" id="realfiction">
+            <figure class="project-shot">
+              <img src="Images/projects/realfiction-map.webp" alt="Top-down map of RealFiction’s Survival world, showing rivers, forests, and player-built structures around spawn" width="1104" height="690" loading="lazy" decoding="async">
+              <figcaption>RealFiction’s Survival world, from the network’s public map.</figcaption>
+            </figure>
+            <div class="project-body">
               <p class="project-meta"><span class="project-status project-status-live">Live</span> <span>2023 — present</span></p>
               <h3>RealFiction<a class="project-anchor" href="#realfiction" aria-label="Link to RealFiction"><span aria-hidden="true">#</span></a></h3>
               <p class="project-summary">I co-own RealFiction and lead technical operations for its seven live Minecraft backend servers.</p>
               <p class="project-tech">Java · Velocity · Oracle Cloud · Linux</p>
+              <div class="project-links">
+                <a class="plink plink-live" href="https://realfiction.live" aria-label="RealFiction: view website (opens in a new tab)" target="_blank" rel="noreferrer">Live<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+                <a class="plink plink-src" href="https://github.com/nicholaslasagna/RealFiction-Web" aria-label="RealFiction: view web integration source (opens in a new tab)" target="_blank" rel="noreferrer">Web source<span aria-hidden="true"> ↗</span></a>
+                <a class="plink" href="https://map.realfiction.live/" aria-label="RealFiction: view the world map (opens in a new tab)" target="_blank" rel="noreferrer">World map<span aria-hidden="true"> ↗</span></a>
+              </div>
+              <article class="project-detail project-case" id="realfiction-case-study" aria-labelledby="realfictionCaseTitle" tabindex="-1">
+                <p class="overline">Engineering case study</p>
+                <h4 id="realfictionCaseTitle">Avoiding unnecessary database reads</h4>
+                <dl>
+                  <div><dt>What I found</dt><dd>I traced repeated database reads to a RealCore polling loop that checked every few seconds, whether or not the underlying data had changed.</dd></div>
+                  <div><dt>What I changed</dt><dd>I changed that sync path to update when the data changes, so it no longer reads the database on a timer.</dd></div>
+                </dl>
+              </article>
+              <details class="project-detail">
+                <summary>Day-to-day operations<span class="sr-only">: RealFiction</span></summary>
+                <dl>
+                  <div><dt>Live operations</dt><dd>I’ve operated RealFiction since 2023. My responsibilities include monitoring and managing Ubuntu services over SSH with systemd, configuring Java processes, and debugging across the network.</dd></div>
+                  <div><dt>Checkout verification</dt><dd>I verified the gift-card flow from web checkout through email delivery to redemption while signed in.</dd></div>
+                  <div><dt>Public source</dt><dd>The repo link is for the web integration. The sync case study describes my own operations work. Production configuration is private.</dd></div>
+                </dl>
+              </details>
             </div>
-            <div class="project-links">
-              <a class="plink" href="#realfiction-case-study">Read case study<span class="sr-only">: RealFiction</span><span aria-hidden="true"> ↓</span></a>
-              <a class="plink plink-live" href="https://realfiction.live" aria-label="RealFiction: view website (opens in a new tab)" target="_blank" rel="noreferrer">Live<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-              <a class="plink plink-src" href="https://github.com/nicholaslasagna/RealFiction-Web" aria-label="RealFiction: view web integration source (opens in a new tab)" target="_blank" rel="noreferrer">Web integration source<span aria-hidden="true"> ↗</span></a>
-            </div>
-            <article class="project-detail project-case" id="realfiction-case-study" aria-labelledby="realfictionCaseTitle" tabindex="-1">
-              <p class="overline">Engineering case study</p>
-              <h4 id="realfictionCaseTitle">Avoiding unnecessary database reads</h4>
-              <dl>
-                <div><dt>What I found</dt><dd>I traced repeated database reads to a RealCore polling loop that checked every few seconds, whether or not the underlying data had changed.</dd></div>
-                <div><dt>What I changed</dt><dd>I changed that sync path to update when the data changes, so it no longer reads the database on a timer.</dd></div>
-              </dl>
-            </article>
-            <details class="project-detail">
-              <summary>Day-to-day operations<span class="sr-only">: RealFiction</span></summary>
-              <dl>
-                <div><dt>Live operations</dt><dd>I’ve operated RealFiction since 2023. My responsibilities include monitoring and managing Ubuntu services over SSH with systemd, configuring Java processes, and debugging across the network.</dd></div>
-                <div><dt>Checkout verification</dt><dd>I verified the gift-card flow from web checkout through email delivery to redemption while signed in.</dd></div>
-                <div><dt>Public source</dt><dd>The repo link is for the web integration. The sync case study describes my own operations work. Production configuration is private.</dd></div>
-              </dl>
-            </details>
           </li>
-          <li class="project-row reveal" id="imagicast">
-            <div class="project-thumb">
-              <img src="Images/projects/thumb/imagicast-studios.webp" alt="Imagicast Studios website introducing its independent multiplayer game work" width="320" height="180" loading="lazy" decoding="async">
+          <li class="project reveal" id="reallang">
+            <figure class="project-shot">
+              <img src="Images/projects/reallang-diagnostic.svg" alt="RealLang compiler output rejecting a function named double, because it cannot be emitted safely to C, and suggesting a rename" width="640" height="360" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-body">
+              <p class="project-meta"><span class="project-status project-status-wip">Prototype</span> <span>Compiler tooling · AI-assisted</span></p>
+              <h3>RealLang<a class="project-anchor" href="#reallang" aria-label="Link to RealLang"><span aria-hidden="true">#</span></a></h3>
+              <p class="project-summary">An experimental language with a Python compiler, structured diagnostics, and a C backend, exploring how language design can support AI-generated code.</p>
+              <p class="project-tech">Python · Type checking · C codegen · Diagnostics</p>
+              <div class="project-links"><a class="plink plink-src" href="https://github.com/nicholaslasagna/RealLang" aria-label="RealLang: view source on GitHub (opens in a new tab)" target="_blank" rel="noreferrer">Source<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+              <details class="project-detail">
+                <summary>Compiler design &amp; research scope<span class="sr-only">: RealLang</span></summary>
+                <dl>
+                  <div><dt>Implementation</dt><dd>A lexer, parser, type checker, and C emitter form the current compiler pipeline. Structured diagnostics are designed to support programmatic repair.</dd></div>
+                  <div><dt>Defined integer overflow</dt><dd>RealLang specifies wrapping arithmetic for signed 32-bit integers. The C backend uses unsigned arithmetic helpers so that behavior does not depend on C’s undefined signed overflow.</dd></div>
+                  <div><dt>Research question</dt><dd>Can explicit language semantics and machine-readable errors improve AI code generation and repair? A study harness exists; improved LLM reliability is a research goal, not a reported result.</dd></div>
+                  <div><dt>Development</dt><dd>An Imagicast Studios project developed with AI assistance. Public source and status notes document the implemented language subset.</dd></div>
+                </dl>
+              </details>
             </div>
-            <div class="project-info">
-              <p class="project-meta"><span class="project-status project-status-wip">In development</span> <span>2021 — present</span></p>
-              <h3>Imagicast Studios<a class="project-anchor" href="#imagicast" aria-label="Link to Imagicast Studios"><span aria-hidden="true">#</span></a></h3>
-              <p class="project-summary">As co-founder and lead developer, I build C++ gameplay and multiplayer systems for an asymmetrical Unreal Engine game in development.</p>
-              <p class="project-tech">Unreal Engine · C++ · Multiplayer</p>
-            </div>
-            <div class="project-links"><a class="plink plink-live" href="https://imagicaststudios.com/games/abandoned-horror" aria-label="Imagicast Studios: view website (opens in a new tab)" target="_blank" rel="noreferrer">Project overview<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a><span class="plink plink-none">Source private</span><a class="plink" href="#experience">Role<span aria-hidden="true"> ↓</span></a></div>
-            <details class="project-detail">
-              <summary>Multiplayer game systems<span class="sr-only">: Imagicast Studios</span></summary>
-              <dl>
-                <div><dt>Project</dt><dd>An asymmetrical multiplayer horror game in development at Imagicast Studios.</dd></div>
-                <div><dt>Role</dt><dd>Co-founder and lead developer, working on gameplay state, input handling, and multiplayer runtime systems in Unreal Engine.</dd></div>
-                <div><dt>Scope</dt><dd>The studio site is public; the game is still in development and its source is private.</dd></div>
-              </dl>
-            </details>
           </li>
-          <li class="project-row reveal" id="playable-bosses">
-            <div class="project-thumb">
-              <img src="Images/projects/thumb/competitive-playable-bosses.webp" alt="Competitive Playable Bosses artwork featuring multiple playable boss characters" width="320" height="180" loading="lazy" decoding="async">
+          <li class="project reveal" id="riscv-encoder">
+            <figure class="project-shot">
+              <img src="Images/projects/riscv-encoder.svg" alt="The instruction beq x5, x6 from 0x100C to 0x1018, split into its bit fields and encoded as 0x00628663" width="640" height="360" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-body">
+              <p class="project-meta"><span class="project-status project-status-wip">Graduate coursework</span> <span>Texas Tech · Fall 2026</span></p>
+              <h3>RISC-V Instruction Encoder<a class="project-anchor" href="#riscv-encoder" aria-label="Link to RISC-V Instruction Encoder"><span aria-hidden="true">#</span></a></h3>
+              <p class="project-summary">I implemented the RV64I instruction encoder for a team assembler/disassembler. The encoder covers 52 mnemonics, with 666 checks and a cross-check against LLVM.</p>
+              <p class="project-tech">C11 · RV64I · LLVM verification</p>
+              <details class="project-detail">
+                <summary>Encoding and verification<span class="sr-only">: RISC-V Instruction Encoder</span></summary>
+                <dl>
+                  <div><dt>My contribution</dt><dd>I owned the encoder and proposed a typed interface between the parser and encoder. I packed register and immediate fields, validated operands, and resolved PC-relative branch offsets. The parser and disassembler were separate team contributions.</dd></div>
+                  <div><dt>How I checked it</dt><dd>I tested instruction formats and boundary cases and compared expected instruction words with LLVM’s assembler. For example, a branch from <code>0x100C</code> to <code>0x1018</code> must encode a displacement of 12 bytes.</dd></div>
+                </dl>
+              </details>
             </div>
-            <div class="project-info">
-              <p class="project-meta"><span class="project-status project-status-wip">Public mod</span> <span>Collaborative mod</span></p>
-              <h3>Competitive Playable Bosses<a class="project-anchor" href="#playable-bosses" aria-label="Link to Competitive Playable Bosses"><span aria-hidden="true">#</span></a></h3>
-              <p class="project-summary">A collaborative Super Smash Bros. Ultimate mod that makes boss characters playable, using Rust runtime hooks and custom gameplay state.</p>
-              <p class="project-tech">Rust · Runtime hooks · Gameplay state</p>
-            </div>
-            <div class="project-links"><a class="plink plink-src" href="https://github.com/NemesisSSBU/Playable_Bosses" aria-label="Competitive Playable Bosses: view source on GitHub (opens in a new tab)" target="_blank" rel="noreferrer">Source<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a><span class="plink plink-handle">under @NemesisSSBU</span></div>
-            <details class="project-detail">
-              <summary>Runtime integration & collaboration<span class="sr-only">: Competitive Playable Bosses</span></summary>
-              <dl>
-                <div><dt>System</dt><dd>Rust hooks connect custom boss behavior to the game runtime, including input handling and character state.</dd></div>
-                <div><dt>Engineering focus</dt><dd>Low-level hooks, input handling, and shared gameplay state at the game-runtime boundary, where behavior needs careful debugging.</dd></div>
-                <div><dt>Scope</dt><dd>A non-commercial collaboration published under @NemesisSSBU. Contributor credits and build history are in the repository.</dd></div>
-              </dl>
-            </details>
           </li>
-          <li class="project-row reveal" id="hearthaven">
-            <div class="project-thumb">
-              <img src="Images/projects/thumb/hearthaven.webp" alt="HeartHaven browser game showing a decorated shared room and companion needs" width="320" height="180" loading="lazy" decoding="async">
-            </div>
-            <div class="project-info">
+          <li class="project reveal" id="hearthaven">
+            <figure class="project-shot">
+              <img src="Images/projects/thumb/hearthaven.webp" alt="HeartHaven home page: an illustrated garden village with the headline “Build a little world with someone you love”" width="800" height="450" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-body">
               <p class="project-meta"><span class="project-status project-status-live">Live</span> <span>Social multiplayer</span></p>
               <h3>HeartHaven<a class="project-anchor" href="#hearthaven" aria-label="Link to HeartHaven"><span aria-hidden="true">#</span></a></h3>
               <p class="project-summary">A shared browser world with persistent rooms, real-time presence, and version checks on room saves.</p>
               <p class="project-tech">Next.js · TypeScript · Supabase · PostgreSQL</p>
+              <div class="project-links"><a class="plink plink-live" href="https://realfiction.store" aria-label="HeartHaven: view website (opens in a new tab)" target="_blank" rel="noreferrer">Live<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a><a class="plink plink-src" href="https://github.com/nicholaslasagna/HeartHaven" aria-label="HeartHaven: view source on GitHub (opens in a new tab)" target="_blank" rel="noreferrer">Source<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+              <details class="project-detail">
+                <summary>How room saves work<span class="sr-only">: HeartHaven</span></summary>
+                <dl>
+                  <div><dt>System</dt><dd>Supabase Realtime handles presence and position broadcasts. Host-owned database rows hold the canonical room and garden layouts.</dd></div>
+                  <div><dt>Key decision</dt><dd>The editor sends its expected room version when saving and handles a conflict response if that version is stale. Row-Level Security policies define access to persistent player data.</dd></div>
+                  <div><dt>Scope</dt><dd>A browser-based multiplayer project built with Next.js, TypeScript, Supabase, and PostgreSQL. Architecture and database migrations are available in the public repository.</dd></div>
+                </dl>
+              </details>
             </div>
-            <div class="project-links"><a class="plink plink-live" href="https://realfiction.store" aria-label="HeartHaven: view website (opens in a new tab)" target="_blank" rel="noreferrer">Live<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a><a class="plink plink-src" href="https://github.com/nicholaslasagna/HeartHaven" aria-label="HeartHaven: view source on GitHub (opens in a new tab)" target="_blank" rel="noreferrer">Source<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
-            <details class="project-detail">
-              <summary>How room saves work<span class="sr-only">: HeartHaven</span></summary>
-              <dl>
-                <div><dt>System</dt><dd>Supabase Realtime handles presence and position broadcasts. Host-owned database rows hold the canonical room and garden layouts.</dd></div>
-                <div><dt>Key decision</dt><dd>The editor sends its expected room version when saving and handles a conflict response if that version is stale. Row-Level Security policies define access to persistent player data.</dd></div>
-                <div><dt>Scope</dt><dd>A browser-based multiplayer project built with Next.js, TypeScript, Supabase, and PostgreSQL. Architecture and database migrations are available in the public repository.</dd></div>
-              </dl>
-            </details>
           </li>
-          <li class="project-row reveal" id="unitedexams">
-            <div class="project-thumb">
-              <img src="Images/projects/thumb/united-exams.webp" alt="United Exams website presenting course hubs for quizzes, simulations, homework, and notes" width="320" height="180" loading="lazy" decoding="async">
+          <li class="project reveal" id="imagicast">
+            <figure class="project-shot">
+              <img src="Images/projects/thumb/imagicast-studios.webp" alt="Imagicast Studios page for Abandoned Horror, an asymmetrical multiplayer horror game marked in development" width="800" height="450" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-body">
+              <p class="project-meta"><span class="project-status project-status-wip">In development</span> <span>2021 — present</span></p>
+              <h3>Imagicast Studios<a class="project-anchor" href="#imagicast" aria-label="Link to Imagicast Studios"><span aria-hidden="true">#</span></a></h3>
+              <p class="project-summary">As co-founder and lead developer, I build C++ gameplay and multiplayer systems for an asymmetrical Unreal Engine game in development.</p>
+              <p class="project-tech">Unreal Engine · C++ · Multiplayer</p>
+              <div class="project-links"><a class="plink plink-live" href="https://imagicaststudios.com/games/abandoned-horror" aria-label="Imagicast Studios: view website (opens in a new tab)" target="_blank" rel="noreferrer">Project overview<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a><span class="plink plink-none">Source private</span><a class="plink" href="#experience">Role<span aria-hidden="true"> ↓</span></a></div>
+              <details class="project-detail">
+                <summary>Multiplayer game systems<span class="sr-only">: Imagicast Studios</span></summary>
+                <dl>
+                  <div><dt>Project</dt><dd>An asymmetrical multiplayer horror game in development at Imagicast Studios.</dd></div>
+                  <div><dt>Role</dt><dd>Co-founder and lead developer, working on gameplay state, input handling, and multiplayer runtime systems in Unreal Engine.</dd></div>
+                  <div><dt>Scope</dt><dd>The studio site is public; the game is still in development and its source is private.</dd></div>
+                </dl>
+              </details>
             </div>
-            <div class="project-info">
+          </li>
+          <li class="project reveal" id="unitedexams">
+            <figure class="project-shot">
+              <img src="Images/projects/thumb/united-exams.webp" alt="United Exams website presenting course hubs for quizzes, simulations, homework, and notes" width="800" height="450" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-body">
               <p class="project-meta"><span class="project-status project-status-wip">Source available</span> <span>Study platform</span></p>
               <h3>United Exams<a class="project-anchor" href="#unitedexams" aria-label="Link to United Exams"><span aria-hidden="true">#</span></a></h3>
               <p class="project-summary">A study site that grades relational algebra by the result it produces, not by whether the student wrote the same expression as the answer key.</p>
               <p class="project-tech">Next.js · PostgreSQL · Row-Level Security</p>
+              <div class="project-links"><a class="plink" href="Images/projects/united-exams.webp" aria-label="United Exams: view full-size screenshot (opens in a new tab)" target="_blank" rel="noreferrer">Screenshot<span aria-hidden="true"> ↗</span></a><a class="plink" href="https://github.com/nicholaslasagna/unitedexams/commit/6322c70d339a89dccb151bcb374c88fc19a1cb8e" aria-label="United Exams: view retry fix on GitHub (opens in a new tab)" target="_blank" rel="noreferrer">Retry fix<span aria-hidden="true"> ↗</span></a><a class="plink plink-src" href="https://github.com/nicholaslasagna/unitedexams" aria-label="United Exams: view source on GitHub (opens in a new tab)" target="_blank" rel="noreferrer">Source<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+              <details class="project-detail">
+                <summary>Grading and retry behavior<span class="sr-only">: United Exams</span></summary>
+                <dl>
+                  <div><dt>Grading equivalent answers</dt><dd>The relational-algebra evaluator compares results on more than one dataset. That helps distinguish genuinely equivalent queries from answers that happen to match on the example data.</dd></div>
+                  <div><dt>One scored answer per question</dt><dd>A retry could turn an eight-question session into nine recorded answers. The fix keeps the first scored answer and lets students retry for practice without changing their score.</dd></div>
+                  <div><dt>Stack</dt><dd>Next.js with PostgreSQL and Row-Level Security for authenticated, per-user study data.</dd></div>
+                  <div><dt>Scope</dt><dd>Source is publicly viewable for portfolio review under the repository’s stated terms. Source-available does not mean open source.</dd></div>
+                </dl>
+              </details>
             </div>
-            <div class="project-links"><a class="plink" href="Images/projects/united-exams.webp" aria-label="United Exams: view full-size screenshot (opens in a new tab)" target="_blank" rel="noreferrer">Screenshot<span aria-hidden="true"> ↗</span></a><a class="plink" href="https://github.com/nicholaslasagna/unitedexams/commit/6322c70d339a89dccb151bcb374c88fc19a1cb8e" aria-label="United Exams: view retry fix on GitHub (opens in a new tab)" target="_blank" rel="noreferrer">Retry fix<span aria-hidden="true"> ↗</span></a><a class="plink plink-src" href="https://github.com/nicholaslasagna/unitedexams" aria-label="United Exams: view source on GitHub (opens in a new tab)" target="_blank" rel="noreferrer">Source<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
-            <details class="project-detail">
-              <summary>Grading and retry behavior<span class="sr-only">: United Exams</span></summary>
-              <dl>
-                <div><dt>Grading equivalent answers</dt><dd>The relational-algebra evaluator compares results on more than one dataset. That helps distinguish genuinely equivalent queries from answers that happen to match on the example data.</dd></div>
-                <div><dt>One scored answer per question</dt><dd>A retry could turn an eight-question session into nine recorded answers. The fix keeps the first scored answer and lets students retry for practice without changing their score.</dd></div>
-                <div><dt>Stack</dt><dd>Next.js with PostgreSQL and Row-Level Security for authenticated, per-user study data.</dd></div>
-                <div><dt>Scope</dt><dd>Source is publicly viewable for portfolio review under the repository’s stated terms. Source-available does not mean open source.</dd></div>
-              </dl>
-            </details>
+          </li>
+          <li class="project reveal" id="playable-bosses">
+            <figure class="project-shot">
+              <img src="Images/projects/thumb/competitive-playable-bosses.webp" alt="Competitive Playable Bosses artwork featuring multiple playable boss characters" width="800" height="450" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-body">
+              <p class="project-meta"><span class="project-status project-status-wip">Public mod</span> <span>Collaboration</span></p>
+              <h3>Competitive Playable Bosses<a class="project-anchor" href="#playable-bosses" aria-label="Link to Competitive Playable Bosses"><span aria-hidden="true">#</span></a></h3>
+              <p class="project-summary">A collaborative Super Smash Bros. Ultimate mod that makes boss characters playable, using Rust runtime hooks and custom gameplay state.</p>
+              <p class="project-tech">Rust · Runtime hooks · Gameplay state</p>
+              <div class="project-links"><a class="plink plink-src" href="https://github.com/NemesisSSBU/Playable_Bosses" aria-label="Competitive Playable Bosses: view source on GitHub (opens in a new tab)" target="_blank" rel="noreferrer">Source<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a><span class="plink plink-handle">under @NemesisSSBU</span></div>
+              <details class="project-detail">
+                <summary>Runtime integration &amp; collaboration<span class="sr-only">: Competitive Playable Bosses</span></summary>
+                <dl>
+                  <div><dt>System</dt><dd>Rust hooks connect custom boss behavior to the game runtime, including input handling and character state.</dd></div>
+                  <div><dt>Engineering focus</dt><dd>Low-level hooks, input handling, and shared gameplay state at the game-runtime boundary, where behavior needs careful debugging.</dd></div>
+                  <div><dt>Scope</dt><dd>A non-commercial collaboration published under @NemesisSSBU. Contributor credits and build history are in the repository.</dd></div>
+                </dl>
+              </details>
+            </div>
           </li>
         </ol>
 
         <p class="project-note reveal">
-          Project status and technical notes distinguish live systems from work in development.
-          For private projects or a closer look at the architecture, <a class="project-note-link" href="#contact">get in touch</a>.
+          Some of this source is private. To talk through the architecture, <a class="project-note-link" href="#contact">get in touch</a>.
         </p>
 
         <!-- GitHub activity. Rendered only when the data loads; no skeleton otherwise. -->
@@ -399,32 +379,38 @@
     <section class="experience section-shell" id="experience" aria-labelledby="experienceTitle">
       <div class="wrap">
         <header class="section-heading reveal">
-          <div class="section-number">02</div>
-          <div>
-            <p class="overline">Experience &amp; education</p>
-            <h2 id="experienceTitle">Building since 2021.</h2>
-          </div>
+          <h2 id="experienceTitle">Experience and education</h2>
         </header>
 
         <div class="experience-grid">
-          <article class="experience-card reveal">
-            <div class="experience-date">2021 — present</div>
-            <div class="experience-role">
-              <p class="overline">Experience</p>
-              <h3>Co-founder &amp; Lead Developer</h3>
-              <p class="experience-org">Imagicast Studios · Berkeley, CA</p>
-            </div>
-            <ul role="list">
-              <li>Lead core systems for an asymmetrical multiplayer game in Unreal Engine 4/5: gameplay state, input handling, and runtime multiplayer logic.</li>
-              <li>Coordinate the studio’s distributed development workflow.</li>
-            </ul>
-          </article>
+          <div class="experience-list">
+            <article class="experience-card reveal">
+              <p class="experience-date">2021 — present</p>
+              <div>
+                <h3>Co-founder &amp; Lead Developer</h3>
+                <p class="experience-org">Imagicast Studios · Berkeley, CA</p>
+                <ul role="list">
+                  <li>Lead core systems for an asymmetrical multiplayer game in Unreal Engine 4/5: gameplay state, input handling, and runtime multiplayer logic.</li>
+                  <li>Coordinate the studio’s distributed development workflow.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="experience-card reveal">
+              <p class="experience-date">2023 — present</p>
+              <div>
+                <h3>Co-owner, technical operations</h3>
+                <p class="experience-org">RealFiction · Minecraft network</p>
+                <ul role="list">
+                  <li>Run seven live backend servers on Oracle Cloud: Ubuntu over SSH, systemd services, and Java processes.</li>
+                  <li>Traced recurring database reads to a polling loop and changed that sync path to run only when data changes. <a href="#realfiction-case-study">Read the case study</a></li>
+                </ul>
+              </div>
+            </article>
+          </div>
 
           <article class="education-card reveal">
-            <div class="education-mark" aria-hidden="true">TTU</div>
-            <p class="overline">Education</p>
             <h3>Texas Tech University</h3>
-            <p class="degree">B.S. Computer Science</p>
+            <p class="degree">B.S. Computer Science, Mathematics minor</p>
             <dl>
               <div><dt>Program</dt><dd>Accelerated B.S./M.S.</dd></div>
               <div><dt>B.S. expected</dt><dd>May 2027</dd></div>
@@ -441,9 +427,7 @@
     <section class="about section-shell" id="about" aria-labelledby="aboutTitle">
       <div class="wrap about-grid">
         <header class="about-heading reveal">
-          <div class="section-number">03</div>
-          <p class="overline">A short version</p>
-          <h2 id="aboutTitle">How I got here.</h2>
+          <h2 id="aboutTitle">About</h2>
         </header>
         <div class="about-copy reveal">
           <p>
@@ -456,21 +440,18 @@
             I’m seeking Summer 2027 internships in software engineering and AI, especially in developer tools, backend systems, and infrastructure.
           </p>
         </div>
-        <aside class="working-notes reveal" aria-label="How Nicholas works">
-          <p class="overline">Working notes</p>
-          <ol role="list">
-            <li><span>01</span><p><strong>Make failure legible.</strong> Logs, diagnostics, and rollback paths are part of the interface.</p></li>
-            <li><span>02</span><p><strong>Keep authority explicit.</strong> Shared state needs one clear owner and visible boundaries.</p></li>
-            <li><span>03</span><p><strong>Stay for operations.</strong> A system teaches you the most after other people begin relying on it.</p></li>
-          </ol>
-        </aside>
+        <dl class="skills reveal" aria-label="Technical skills">
+          <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, Java, SQL, C++, Rust, C</dd></div>
+          <div><dt>Applications</dt><dd>React, Next.js, PostgreSQL, Supabase, REST APIs</dd></div>
+          <div><dt>Tools and infrastructure</dt><dd>Git, GitHub Actions, Docker, Linux, SSH, systemd, Oracle Cloud, Unreal Engine</dd></div>
+        </dl>
       </div>
     </section>
 
     <section class="contact section-shell" id="contact" aria-labelledby="contactTitle">
       <div class="wrap contact-inner reveal">
         <p class="overline">Summer 2027 · Software &amp; AI internships</p>
-        <h2 id="contactTitle">Building useful systems? Let’s talk.</h2>
+        <h2 id="contactTitle">Let’s talk.</h2>
         <p class="contact-context"><span>Berkeley, California</span>&nbsp;· <span>San Francisco Bay Area or remote</span><br><span>B.S. expected May 2027</span>&nbsp;· <span>M.S. expected May 2028</span></p>
         <div class="contact-actions">
           <a class="button button-light" href="mailto:nicholaslasagna@gmail.com">nicholaslasagna@gmail.com <span aria-hidden="true">↗</span></a>

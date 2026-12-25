@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="t">
+  <title id="t">RealLang compiler rejecting a function named double and suggesting a repair</title>
+  <rect width="640" height="360" fill="#1a1b1f"/>
+  <rect width="640" height="66" fill="#24262c"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#d7d6d1" xml:space="preserve">
+    <text x="22" y="40"><tspan fill="#8f9096">3  </tspan><tspan fill="#a9b7ff">fn</tspan> <tspan fill="#ff9d8a" text-decoration="underline">double</tspan>(n: <tspan fill="#a9b7ff">i32</tspan>) -> <tspan fill="#a9b7ff">i32</tspan> {</text>
+    <text x="22" y="112" fill="#ff9d8a">REAL_TYPE_ERROR[E219]</text>
+    <text x="22" y="152" fill="#adaea9">Problem:</text>
+    <text x="22" y="180">  Function name 'double' cannot be emitted</text>
+    <text x="22" y="206">  safely to C.</text>
+    <text x="22" y="246" fill="#adaea9">Suggested repair:</text>
+    <text x="22" y="274">  Rename the identifier to a simple</text>
+    <text x="22" y="300">  project-local name such as value, count,</text>
+    <text x="22" y="326">  or helper.</text>
+  </g>
+</svg>
