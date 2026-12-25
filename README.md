@@ -27,6 +27,8 @@ sole-authorship claims. The linked PDF résumé is maintained separately.
 Project images show real output, so recapture them rather than redrawing them.
 `realforge-review.webp` (and its `-phone` version, captured at phone width) is the
 app's own patch review with a sample change,
+`realforge-demo.mp4` is a window recording of RealForge 0.16.8, trimmed, with the
+waiting sped up,
 `realfiction-map.webp` comes from the public map at https://map.realfiction.live,
 `reallang-diagnostic.svg` excerpts what `realc --emit-c` prints for a function named
 `double`, and `riscv-encoder.svg` is the encoding of `beq x5, x6, +12`.

@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-AvnL9m24jU0anVPvUnyCV7FoIFGDXPW99+pa4YxQZ7I='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://github-contributions-api.jogruber.de">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-AvnL9m24jU0anVPvUnyCV7FoIFGDXPW99+pa4YxQZ7I='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; connect-src https://github-contributions-api.jogruber.de">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
 
@@ -176,11 +176,14 @@
         <ol class="project-index">
           <li class="project project-feature reveal" id="realforge">
             <figure class="project-shot">
-              <picture>
-                <source media="(max-width: 640px)" srcset="Images/projects/realforge-review-phone.webp" width="872" height="980">
-                <img src="Images/projects/realforge-review.webp" alt="RealForge’s patch review: a proposed test file shown as a diff, with the note “Nothing is written until you apply” and Reject and Apply buttons" width="1400" height="915" loading="lazy" decoding="async">
-              </picture>
-              <figcaption>RealForge’s patch review, shown with a sample change.</figcaption>
+              <div class="demo">
+                <picture>
+                  <source media="(max-width: 640px)" srcset="Images/projects/realforge-review-phone.webp" width="872" height="980">
+                  <img src="Images/projects/realforge-review.webp" alt="RealForge’s patch review: a proposed test file shown as a diff, with the note “Nothing is written until you apply” and Reject and Apply buttons" width="1400" height="915" loading="lazy" decoding="async">
+                </picture>
+                <a class="demo-play" href="Images/projects/realforge-demo.mp4"><span aria-hidden="true">▶</span> Watch the demo<span class="sr-only">: RealForge fixes a bug, shows both diffs, and asks before changing any files</span> <span class="demo-time">0:29</span></a>
+              </div>
+              <figcaption>RealForge’s patch review, shown with a sample change. In the demo, the released app fixes a real bug using a model running on my Mac; the waiting is sped up.</figcaption>
             </figure>
             <div class="project-body">
               <p class="project-meta"><span class="project-status project-status-wip">Downloadable preview</span> <span>macOS · Apple Silicon</span></p>

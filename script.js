@@ -211,6 +211,24 @@
     grid.scrollLeft = grid.scrollWidth; // On narrow screens, start at the most recent weeks.
   }
 
+  function initDemo() {
+    const link = $('.demo-play');
+    if (!link) return;
+
+    // Without JavaScript the link opens the video file itself.
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      const video = document.createElement('video');
+      video.src = link.href;
+      video.controls = true;
+      video.autoplay = true;
+      video.setAttribute('aria-label', 'RealForge demo, no sound: it fixes a bug, shows both diffs, and asks before changing any files');
+      link.parentElement.replaceChildren(video);
+      video.focus();
+    });
+  }
+
   function initYear() {
     const year = $('#year');
     if (year) year.textContent = String(new Date().getFullYear());
@@ -227,7 +245,7 @@
 
   if (enhancementReady) document.documentElement.classList.add('js-ready');
 
-  [initTheme, initSectionSpy, initContributions, initYear].forEach((initializer) => {
+  [initTheme, initSectionSpy, initContributions, initDemo, initYear].forEach((initializer) => {
     try { initializer(); } catch (_) {}
   });
 })();

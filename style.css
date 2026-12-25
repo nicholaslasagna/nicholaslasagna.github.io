@@ -499,6 +499,41 @@ ol {
   height: auto;
   border: 1px solid var(--work-line);
 }
+.demo {
+  position: relative;
+  overflow: hidden;
+}
+.demo-play {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  padding: 11px 16px;
+  color: #131416;
+  background: #f3f0e8;
+  font-size: 15px;
+  font-weight: 650;
+}
+/* The whole picture starts the video, not only the button. */
+.demo-play::after {
+  content: "";
+  position: absolute;
+  inset: -100vh -100vw;
+}
+.demo-play:hover,
+.demo-play:focus-visible {
+  background: #fff;
+}
+.demo-time {
+  margin-left: 6px;
+  color: #4b4d52;
+  font-weight: 500;
+}
+.demo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--work-line);
+}
 .project-shot figcaption {
   margin-top: 10px;
   color: var(--work-muted);
@@ -1134,6 +1169,11 @@ a.plink:focus-visible {
   .project-index {
     grid-template-columns: minmax(0, 1fr);
   }
+  .demo-play {
+    position: static;
+    display: block;
+    text-align: center;
+  }
   .experience-card {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
@@ -1271,5 +1311,6 @@ a.plink:focus-visible {
   .project-index { display: block; }
   .project { display: flow-root; padding-block: 16px; border-bottom: 1px solid var(--work-line); }
   .project-shot { float: left; width: 170px; }
+  .demo-play { display: none; }
   .project .project-body, .project:not(.project-feature) .project-body { margin: 0 0 0 188px; }
 }
